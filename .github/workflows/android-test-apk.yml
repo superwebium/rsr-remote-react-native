@@ -1,0 +1,70 @@
+name: Android test APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/android-test-apk.yml'
+      - 'src/**'
+      - 'App.js'
+      - 'app.json'
+      - 'package*.json'
+      - 'plugins/**'
+      - 'assets/**'
+      - 'locales/**'
+      - 'build-config/**'
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install dependencies
+        run: npm ci
+      - name: Set separate identity for test build
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const config = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+          config.expo.name = 'GoPro SmartShot (test)';
+          config.expo.slug = 'gopro-smartshot';
+          config.expo.android.package = 'com.superwebium.goprosmartshot';
+          delete config.expo.owner;
+          if (config.expo.extra) delete config.expo.extra.eas;
+          fs.writeFileSync('app.json', JSON.stringify(config, null, 2) + '\n');
+          NODE
+      - name: Generate native Android project
+        run: npx expo prebuild --platform android --clean --no-install
+      - name: Build standalone test APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --no-daemon
+      - name: Collect APK
+        run: |
+          mkdir -p apk
+          cp android/app/build/outputs/apk/release/app-release.apk apk/gopro-smartshot-test.apk
+          cd apk
+          sha256sum gopro-smartshot-test.apk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gopro-smartshot-test
+          path: apk/
+          if-no-files-found: error
+          retention-days: 14
