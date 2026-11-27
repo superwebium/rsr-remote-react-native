@@ -1,3 +1,49 @@
+# SmartShot — assistant photo running pour GoPro
+
+Fork indépendant de RS-R Remote, destiné à la photographie sportive sur Android, en priorité avec la HERO11 Black. Le projet ne vise pas à reproduire une télécommande généraliste : le code amont sert de référence et de source de briques de communication réutilisables.
+
+## Expérience cible
+
+En une à deux minutes sur le terrain : allumer et positionner la caméra, ouvrir l'application, se reconnecter, choisir un rendu (mémorisé), calibrer, puis déclencher une rafale de 60 photos en 6 secondes après un retardateur de 10 secondes.
+
+- **Calibration rapide** : une photo JPEG de mesure, analyse locale puis application des réglages. Objectif indicatif : 5–10 s.
+- **Calibration avancée** : 2 à 4 photos au maximum, avec contrôle de l'exposition après chaque ajustement, arrêt anticipé et budget de temps indicatif de 20 s.
+- **Rendu** : Figé (1/500–1/1000 s), Dynamique (1/125–1/250 s), Artistique (1/30–1/60 s). Vitesses cibles, pas garanties par le matériel. Garder le dernier choix.
+- **Rafale** : décompte 10 s, puis 60/6 s si réellement disponible. Relancer sans recalibrer tant que la scène et la connexion restent stables.
+- **Balance des blancs** : automatique en rapide ; en avancé, estimation de dominante seulement si une référence neutre ou une estimation fiable existe, sinon conserver Auto. Fixer la température si supportée et pertinente.
+- **Retour utilisateur** : état de connexion, calibration en cours, prêt, compromis (flou/bruit/exposition), erreur explicite, annulation. Aucun réglage manuel obligatoire.
+
+## Architecture et limites
+
+Conserver React Native/Expo et TypeScript pour le moment. Isoler le code SmartShot dans `src/smartshot/` : adaptateur caméra (BLE, Wi-Fi, API média), analyse JPEG/EXIF, moteur d'exposition pur, orchestration de calibration, interface dédiée et préférences locales. Ne pas coupler ces modules aux menus, fonctions vidéo, multicaméra ni achats intégrés de l'application d'origine. Les modules hérités restent disponibles comme référence pendant la migration ; aucune suppression prématurée.
+
+- Lire les capacités **réelles** selon modèle, firmware et mode, puis relire les réglages appliqués. Ne jamais assimiler une valeur présente dans les métadonnées du fork à une capacité confirmée sur la HERO11.
+- Utiliser une photo de mesure et ses EXIF réels ; analyser l'histogramme de luminance et la zone où le coureur doit passer. Une photo JPEG a déjà subi un traitement tonal : calibrer les seuils sur des essais, éviter les conclusions absolues.
+- Identifier la nouvelle photo par comparaison des listes de médias avant/après, puis la télécharger via HTTP sur le Wi-Fi de la GoPro. Ne pas supprimer les images de la carte automatiquement.
+- Préférer la vitesse cible puis ajuster ISO et exposition ; utiliser uniquement les valeurs acceptées et signaler les compromis. Si l'obturation est automatique en rafale, ne pas prétendre imposer une vitesse.
+- Valider séparément JPEG/RAW et 60/6 s, minuterie native, transfert, balance des blancs, scintillement des éclairages artificiels et passage photo unique → rafale. Si le minuteur doit être géré côté téléphone, garder l'application au premier plan et permettre l'annulation.
+- Télécommande de poignet : expérimental, hors MVP ; tester le transfert du contrôle entre application et télécommande sans supposer leur coexistence.
+- Fonctionnement local, hors ligne, sans agent IA, sans compte ni abonnement requis pour SmartShot. Identifiant Android distinct : `com.superwebium.goprosmartshot`.
+
+## Priorités de réalisation
+
+1. [ ] Protocole de test HERO11 : connexion, déclenchement, liste et téléchargement du JPEG, EXIF, capacités photo et rafale.
+2. [ ] Moteur de calibration local et tests unitaires sur cas jour/nuit, histogrammes, bruit et limites.
+3. [ ] Orchestration : calibration rapide puis avancée, vérification des réglages, reprise et annulation.
+4. [ ] Interface running minimaliste et mémorisation du rendu.
+5. [ ] Retardateur et rafale, essais réels de latence et de netteté.
+6. [ ] Balance des blancs avancée et tests éclairages de piste.
+7. [ ] APK Android autonome et reproductible (workflow de test existant ; première compilation en échec, diagnostic à reprendre).
+8. [ ] Télécommande : étude expérimentale après validation du MVP.
+
+État actuel : conception définie ; code amont encore présent. Aucun APK SmartShot fonctionnel ni validation matérielle n'est confirmé.
+
+## Licence et origine
+
+Projet indépendant, non affilié à GoPro. Code amont : [RS-R Remote](https://github.com/aroooy/rsr-remote-react-native), sous licence MIT. Conserver le fichier [LICENSE](./LICENSE) et les mentions de copyright des portions réutilisées. Documentation amont conservée ci-dessous pour référence.
+
+---
+
 # RS-R Remote
 
 RS-R Remote is an open-source, high-performance React Native (Expo) mobile application designed for remote control of GoPro® cameras over Bluetooth Low Energy (BLE) and Wi-Fi.
