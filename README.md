@@ -35,8 +35,21 @@ Conserver React Native/Expo et TypeScript pour le moment. Isoler le code SmartSh
 4. [ ] Interface running minimaliste et mémorisation du rendu.
 5. [ ] Retardateur et rafale, essais réels de latence et de netteté.
 6. [ ] Balance des blancs avancée et tests éclairages de piste.
-7. [ ] APK Android autonome et reproductible (workflow de test existant ; première compilation en échec, diagnostic à reprendre).
+7. [ ] APK Android autonome et reproductible, signature pérenne, publication GitHub et validation du parcours mise à jour/rollback (workflow de test existant ; première compilation en échec, diagnostic à reprendre).
 8. [ ] Télécommande : étude expérimentale après validation du MVP.
+
+## Développement, distribution de test et retour arrière
+
+Objectif immédiat : usage personnel sur Android avec la HERO11 Black, sans objectif de publication sur les stores ni de validation iOS. Conserver l'architecture multi-modèle et ne pas inscrire en dur les particularités du téléphone ou de la caméra.
+
+- **CI Android** : rétablir d'abord la compilation existante, puis automatiser les contrôles et la génération d'un APK de test signé via GitHub Actions pour chaque version de test publiée (tag ou déclenchement manuel). Conserver les APK installables dans les GitHub Releases, associés au commit source, aux notes de version et à leur SHA-256. Distinguer versions de test et versions explicitement validées sur le terrain.
+- **Identité et signature** : conserver l'identifiant Android `com.superwebium.goprosmartshot`, une clé de signature durable dédiée aux builds de test, sauvegardée hors dépôt, et un `versionCode` strictement croissant pour toute publication, y compris un rollback. Stocker les secrets de signature de manière protégée dans GitHub Actions ; aucun secret dans le code. Anticiper la stratégie de signature si une distribution publique est envisagée ultérieurement.
+- **Mise à jour intégrée** : dans Paramètres → Mises à jour, afficher la version installée, la dernière version disponible et ses notes ; vérifier au démarrage si Internet est disponible, sans bloquer la prise de vue, et proposer le téléchargement depuis les releases officielles du projet après accord utilisateur. Vérifier l'intégrité et l'origine du paquet, puis ouvrir l'installateur Android (autorisation de cette source et confirmation utilisateur selon Android). Aucune installation silencieuse ; aucune mise à jour pendant une prise de vue. Si le dépôt est privé, prévoir un accès autorisé sans embarquer de jeton GitHub dans l'APK.
+- **Rollback** : identifier un tag stable, reconstruire le code de ce tag avec un `versionCode` supérieur à toute version de test publiée (même identifiant, même signature), et publier une nouvelle release de secours indiquant le tag restauré. L'installer comme une mise à jour classique, depuis l'application si elle fonctionne ou directement depuis GitHub si elle ne démarre plus. Ne pas promettre que les anciens APK peuvent être réinstallés par-dessus une version plus récente.
+- **Préservation des données** : conserver autant que possible préférences et associations ; versionner le schéma de stockage, prévoir sauvegarde/export local et migrations compatibles avec le retour arrière, tester la restauration avant de déclarer le rollback opérationnel. Ne jamais effacer les données automatiquement.
+- **Expo Updates** : piste facultative ultérieure pour les changements JavaScript compatibles avec le runtime natif, avec canal et mécanisme de récupération adaptés ; pas de dépendance à un abonnement ni à un service OTA pour les premières versions. Les changements natifs nécessitent un nouvel APK.
+
+Valider la chaîne complète sur le téléphone : première installation, mise à jour signée sans désinstallation, conservation des données, rollback avec versionCode supérieur et récupération si l'application ne démarre plus. La photographie doit rester utilisable hors ligne.
 
 ## Fonctionnalités expérimentales (hors MVP)
 
