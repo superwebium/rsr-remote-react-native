@@ -13,6 +13,8 @@ En une à deux minutes sur le terrain : allumer et positionner la caméra, ouvri
 - **Balance des blancs** : automatique en rapide ; en avancé, estimation de dominante seulement si une référence neutre ou une estimation fiable existe, sinon conserver Auto. Fixer la température si supportée et pertinente.
 - **Retour utilisateur** : état de connexion, calibration en cours, prêt, compromis (flou/bruit/exposition), erreur explicite, annulation. Aucun réglage manuel obligatoire.
 
+- **Association Bluetooth sans écran arrière (MVP)** : dans Paramètres → Connexion GoPro → Appairage par QR code (GoPro Labs), afficher hors ligne un QR code fixe valide encodant exactement `!PA` (sans guillemets ni saut de ligne), noir sur blanc avec marge de sécurité, accessible même si aucune caméra n'est connectée. Indiquer que le firmware GoPro Labs doit déjà être installé. Allumer la caméra, viser le QR code avec son objectif, puis confirmer immédiatement si demandé par trois pressions rapides sur le bouton physique de déclenchement (Shutter), selon modèle/firmware. Revenir ensuite à la recherche BLE et sélectionner la caméra ; ne pas présenter le scan QR comme une association déjà terminée. Ne pas réinitialiser la caméra ni effacer les associations existantes automatiquement. Prévoir un message d'aide en cas d'échec et tester le parcours de bout en bout sur la HERO11 sans écran arrière avant validation. Références : [GoPro Labs](https://github.com/gopro/labs), [appairage HERO11](https://github.com/gopro/labs/discussions/865), [confirmation physique](https://github.com/gopro/labs/discussions/713).
+
 ## Architecture et limites
 
 Conserver React Native/Expo et TypeScript pour le moment. Isoler le code SmartShot dans `src/smartshot/` : adaptateur caméra (BLE, Wi-Fi, API média), analyse JPEG/EXIF, moteur d'exposition pur, orchestration de calibration, interface dédiée et préférences locales. Ne pas coupler ces modules aux menus, fonctions vidéo, multicaméra ni achats intégrés de l'application d'origine. Les modules hérités restent disponibles comme référence pendant la migration ; aucune suppression prématurée.
@@ -27,7 +29,7 @@ Conserver React Native/Expo et TypeScript pour le moment. Isoler le code SmartSh
 
 ## Priorités de réalisation
 
-1. [ ] Protocole de test HERO11 : connexion, déclenchement, liste et téléchargement du JPEG, EXIF, capacités photo et rafale.
+1. [ ] Protocole de test HERO11 : appairage QR GoPro Labs sans écran arrière, connexion, déclenchement, liste et téléchargement du JPEG, EXIF, capacités photo et rafale.
 2. [ ] Moteur de calibration local et tests unitaires sur cas jour/nuit, histogrammes, bruit et limites.
 3. [ ] Orchestration : calibration rapide puis avancée, vérification des réglages, reprise et annulation.
 4. [ ] Interface running minimaliste et mémorisation du rendu.
