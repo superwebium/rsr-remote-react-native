@@ -42,6 +42,8 @@ Conserver React Native/Expo et TypeScript pour le moment. Isoler le code SmartSh
 
 - **Aide facultative au tri des rafales** : proposer une présélection locale à partir de la présence du coureur, du cadrage, de l'exposition, de la posture et de la netteté relative au rendu choisi (figé, dynamique, artistique). Tester la récupération de miniatures avant l'analyse en pleine résolution. Le classement est une suggestion technique, pas un jugement artistique : ne jamais masquer ni supprimer automatiquement une image, conserver l'accès à la rafale complète et permettre de désactiver le tri. Le choix final reste celui du photographe. À évaluer après validation du MVP.
 
+- **Light painting photographique / pose longue — priorité basse, hors MVP** : mode indépendant de la rafale, à explorer à long terme sans retarder les autres fonctionnalités. Calibrer la lumière ambiante et proposer une sensibilité ISO adaptée à la durée de dessin lumineux choisie, dans les limites du mode photo nocturne réellement accessible à distance. Prévoir retardateur, signaux sonores de début et de fin de pose (sous réserve de la latence et du retour d'état disponibles), tentatives répétées facultatives et analyse de la première photo réelle pour suggérer des ajustements d'exposition ou de hautes lumières. La calibration ambiante ne permet pas de prédire la luminosité du dessin ; préserver le choix artistique du photographe. Valider le pilotage des poses longues sur la HERO11 Black avant toute implémentation.
+
 État actuel : conception définie ; code amont encore présent. Aucun APK SmartShot fonctionnel ni validation matérielle n'est confirmé.
 
 ## Licence et origine
