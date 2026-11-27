@@ -2,6 +2,10 @@
 
 Fork indépendant de RS-R Remote, destiné à la photographie sportive sur Android, en priorité avec la HERO11 Black. Le projet ne vise pas à reproduire une télécommande généraliste : le code amont sert de référence et de source de briques de communication réutilisables.
 
+## Reprise du développement
+
+Le [journal de reprise SmartShot](./SMARTSHOT-HANDOFF.md) centralise l'état vérifié, les branches, les décisions techniques, la compilation et les prochaines étapes. Les consignes de documentation pour les contributeurs humains et IA figurent dans [AGENTS.md](./AGENTS.md). Les maintenir à jour à chaque évolution significative.
+
 ## Expérience cible
 
 En une à deux minutes sur le terrain : allumer et positionner la caméra, ouvrir l'application, se reconnecter, choisir un rendu (mémorisé), calibrer, puis déclencher une rafale de 60 photos en 6 secondes après un retardateur de 10 secondes.
@@ -35,7 +39,7 @@ Conserver React Native/Expo et TypeScript pour le moment. Isoler le code SmartSh
 4. [ ] Interface running minimaliste et mémorisation du rendu.
 5. [ ] Retardateur et rafale, essais réels de latence et de netteté.
 6. [ ] Balance des blancs avancée et tests éclairages de piste.
-7. [ ] APK Android autonome et reproductible, signature pérenne, publication GitHub et validation du parcours mise à jour/rollback (workflow de test existant ; première compilation en échec, diagnostic à reprendre).
+7. [ ] APK Android autonome et reproductible, signature pérenne, publication GitHub et validation du parcours mise à jour/rollback (prototype Android 0.0.1 compilé sur une branche dédiée ; installation, signature durable et distribution à valider).
 8. [ ] Télécommande : étude expérimentale après validation du MVP.
 
 ## Développement, distribution de test et retour arrière
@@ -59,7 +63,7 @@ Valider la chaîne complète sur le téléphone : première installation, mise �
 
 - **Light painting photographique / pose longue — priorité basse, hors MVP** : mode indépendant de la rafale, à explorer à long terme sans retarder les autres fonctionnalités. Calibrer la lumière ambiante et proposer une sensibilité ISO adaptée à la durée de dessin lumineux choisie, dans les limites du mode photo nocturne réellement accessible à distance. Prévoir retardateur, signaux sonores de début et de fin de pose (sous réserve de la latence et du retour d'état disponibles), tentatives répétées facultatives et analyse de la première photo réelle pour suggérer des ajustements d'exposition ou de hautes lumières. La calibration ambiante ne permet pas de prédire la luminosité du dessin ; préserver le choix artistique du photographe. Valider le pilotage des poses longues sur la HERO11 Black avant toute implémentation.
 
-État actuel : conception définie ; code amont encore présent. Aucun APK SmartShot fonctionnel ni validation matérielle n'est confirmé.
+État au 27/11/2026 : conception définie ; moteur d'exposition initial sur `smartshot/mvp` et `smartshot/android-preview`. APK du prototype simulé compilé avec succès sur `smartshot/android-preview` ([exécution CI](https://github.com/superwebium/rsr-remote-react-native/actions/runs/46015066160)). Installation sur le Redmi Note 13 et validation caméra non confirmées. Le prototype n'est pas le MVP photographique. Voir le journal de reprise pour l'état détaillé.
 
 ## Licence et origine
 
