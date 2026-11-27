@@ -29,11 +29,37 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Verify preinstalled Android SDK
+      - name: Locate and configure preinstalled Android SDK
+        shell: bash
         run: |
-          test -d "$ANDROID_HOME"
-          command -v sdkmanager
-          sdkmanager --version
+          set -euo pipefail
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
+          sdk=""
+          for candidate in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" /usr/local/lib/android/sdk /opt/android-sdk; do
+            if [[ -n "$candidate" && -d "$candidate/platforms" && -d "$candidate/build-tools" ]]; then
+              sdk="$candidate"
+              break
+            fi
+          done
+          if [[ -z "$sdk" ]]; then
+            echo "::error::No usable preinstalled Android SDK found"
+            ls -la /usr/local/lib/android /opt/android-sdk 2>/dev/null || true
+            exit 1
+          fi
+          echo "Using SDK: $sdk"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          echo "$sdk/platform-tools" >> "$GITHUB_PATH"
+          ls -la "$sdk/platforms" "$sdk/build-tools"
+          manager="$(find -L "$sdk/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -V | tail -1 || true)"
+          if [[ -n "$manager" && -x "$manager" ]]; then
+            echo "Using sdkmanager: $manager"
+            echo "$(dirname "$manager")" >> "$GITHUB_PATH"
+            "$manager" --version || echo "::warning::sdkmanager version check failed; Gradle will validate the SDK"
+          else
+            echo "::warning::sdkmanager unavailable; trying the preinstalled SDK directly"
+          fi
       - name: Install minimal dependencies
         run: |
           npm install --no-audit --no-fund
