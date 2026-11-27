@@ -36,6 +36,10 @@ Conserver React Native/Expo et TypeScript pour le moment. Isoler le code SmartSh
 7. [ ] APK Android autonome et reproductible (workflow de test existant ; première compilation en échec, diagnostic à reprendre).
 8. [ ] Télécommande : étude expérimentale après validation du MVP.
 
+## Fonctionnalités expérimentales (hors MVP)
+
+- **Aide facultative au tri des rafales** : proposer une présélection locale à partir de la présence du coureur, du cadrage, de l'exposition, de la posture et de la netteté relative au rendu choisi (figé, dynamique, artistique). Tester la récupération de miniatures avant l'analyse en pleine résolution. Le classement est une suggestion technique, pas un jugement artistique : ne jamais masquer ni supprimer automatiquement une image, conserver l'accès à la rafale complète et permettre de désactiver le tri. Le choix final reste celui du photographe. À évaluer après validation du MVP.
+
 État actuel : conception définie ; code amont encore présent. Aucun APK SmartShot fonctionnel ni validation matérielle n'est confirmé.
 
 ## Licence et origine
