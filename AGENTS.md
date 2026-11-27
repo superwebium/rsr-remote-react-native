@@ -75,3 +75,7 @@ This file contains execution steps and boundaries for coding agents working in t
 - Instruction or documentation changes do not duplicate conflicting rules across files.
 - Model-specific changes were cross-checked against equivalent models for consistency.
 - No hardcoded user-facing strings remain in the diff.
+
+## SmartShot — documentation and handoff
+
+SmartShot is developed for personal Android use first; public distribution is optional, not a current target. Before changing SmartShot, read the [current specification on main](https://github.com/superwebium/rsr-remote-react-native/blob/main/README.md) and [SMARTSHOT-HANDOFF.md on main](https://github.com/superwebium/rsr-remote-react-native/blob/main/SMARTSHOT-HANDOFF.md), even when working on another branch. After each meaningful change, update the handoff journal with the technical rationale, alternatives, relevant paths/commit, reproducible commands and actual test results, unresolved limitations and next step. Document non-obvious code assumptions, units, invariants and camera-specific constraints near the code. Keep proposed, implemented, built and hardware-validated behavior distinct. Preserve existing documentation and never commit credentials or signing keys. Ensure a human or another coding agent can continue from GitHub alone; do not rely on conversation history.
