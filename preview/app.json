@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "SmartShot Preview",
+    "slug": "smartshot-preview",
+    "version": "0.0.1",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.superwebium.goprosmartshot.preview",
+      "versionCode": 1
+    }
+  }
+}
